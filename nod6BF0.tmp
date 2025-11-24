@@ -1,0 +1,73 @@
+[gd_scene load_steps=11 format=3 uid="uid://s0i7ep4kuww2"]
+
+[ext_resource type="Script" path="res://CameraControl.gd" id="1_fe88w"]
+[ext_resource type="Script" path="res://PlayerControl.gd" id="2_1mcar"]
+
+[sub_resource type="Environment" id="Environment_tiqr2"]
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_hbtxa"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_75en7"]
+
+[sub_resource type="Shader" id="Shader_v1cr5"]
+code = "shader_type spatial;
+
+void vertex() {
+	// Called for every vertex the material is visible on.
+}
+
+void fragment() {
+	// Called for every pixel the material is visible on.
+}
+
+//void light() {
+	// Called for every pixel for every light affecting the material.
+	// Uncomment to replace the default light processing function with this one.
+//}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vq8qn"]
+render_priority = 0
+shader = SubResource("Shader_v1cr5")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_lnb8g"]
+size = Vector2(100, 100)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_oi5l7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oavgw"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_tiqr2")
+camera_attributes = SubResource("CameraAttributesPractical_hbtxa")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="."]
+transform = Transform3D(-0.0529634, 0, 0.998596, 0, 1, 0, -0.998596, 0, -0.0529634, -3.45397, 0.89415, -3.86871)
+material_override = SubResource("StandardMaterial3D_75en7")
+height = 1.90986
+material = SubResource("ShaderMaterial_vq8qn")
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.854)
+mesh = SubResource("PlaneMesh_lnb8g")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ground"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/StaticBody3D"]
+shape = SubResource("WorldBoundaryShape3D_oi5l7")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.41846, 2.7361, -1.43123)
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="."]
+transform = Transform3D(-0.0529634, 0, 0.998596, 0, 1, 0, -0.998596, 0, -0.0529634, 0.774793, 1.45483, -4.01755)
+script = ExtResource("2_1mcar")
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("1_fe88w")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D"]
+shape = SubResource("BoxShape3D_oavgw")

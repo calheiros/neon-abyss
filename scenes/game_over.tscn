@@ -1,0 +1,45 @@
+[gd_scene load_steps=4 format=3 uid="uid://km8fuifbh02p"]
+
+[ext_resource type="Script" uid="uid://cc2thypnto48p" path="res://scenes/game_over.gd" id="1_o2ohi"]
+[ext_resource type="Script" uid="uid://nd0vx1s22s4p" path="res://scripts/retry_button_game_over.gd" id="2_f4rw0"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_yn02p"]
+shadow_color = Color(0, 0, 0, 0.831373)
+
+[node name="GameOver" type="Node2D"]
+script = ExtResource("1_o2ohi")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+follow_viewport_enabled = true
+
+[node name="CanvasModulate" type="CanvasModulate" parent="CanvasLayer"]
+color = Color(0.482353, 0.458824, 0.937255, 1)
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+anchors_preset = -1
+anchor_left = 0.51
+anchor_top = 0.458
+anchor_right = 0.51
+anchor_bottom = 0.458
+offset_left = -45.8
+offset_top = -11.56
+offset_right = 46.2
+offset_bottom = 11.44
+text = "GAME OVER"
+label_settings = SubResource("LabelSettings_yn02p")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="CanvasLayer"]
+anchors_preset = -1
+anchor_left = 0.505
+anchor_top = 0.62
+anchor_right = 0.505
+anchor_bottom = 0.62
+offset_left = -40.4
+offset_top = -15.4
+offset_right = 40.6
+offset_bottom = 6.60001
+text = "RETRY"
+flat = true
+script = ExtResource("2_f4rw0")

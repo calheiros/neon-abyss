@@ -1,0 +1,135 @@
+[gd_scene load_steps=9 format=3 uid="uid://csbp8m46vd0c5"]
+
+[ext_resource type="Script" uid="uid://ehma8ipugr1d" path="res://scenes/game/game_ui.gd" id="1_jtuh3"]
+[ext_resource type="Script" uid="uid://qnqdjbqpxey1" path="res://scripts/MessageScript.gd" id="1_mu6h4"]
+[ext_resource type="Shader" uid="uid://di7vxma7jmoxg" path="res://shaders/vhs.gdshader" id="2_cb1dh"]
+[ext_resource type="Texture2D" uid="uid://gj481eyafyqo" path="res://icon.svg" id="3_vf866"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6mu1s"]
+bg_color = Color(0, 0, 0, 0.462745)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+expand_margin_left = 10.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_kok1f"]
+font_size = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_ufg84"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ae0hn"]
+resource_local_to_scene = true
+shader = ExtResource("2_cb1dh")
+shader_parameter/interference_opacity = 0.4
+shader_parameter/interference_speed = 5.0
+shader_parameter/distortion_opacity = 0.05
+shader_parameter/distortion_speed = 1.0
+
+[node name="CanvasLayer" type="CanvasLayer"]
+follow_viewport_enabled = true
+script = ExtResource("1_jtuh3")
+
+[node name="DialogBox" type="PanelContainer" parent="."]
+anchors_preset = -1
+anchor_left = 0.503
+anchor_top = 0.789
+anchor_right = 0.503
+anchor_bottom = 0.789
+offset_left = -305.456
+offset_top = -25.272
+offset_right = 305.544
+offset_bottom = 25.728
+theme_override_styles/panel = SubResource("StyleBoxFlat_6mu1s")
+script = ExtResource("1_mu6h4")
+
+[node name="Timer" type="Timer" parent="DialogBox"]
+
+[node name="InfoLabel" type="Label" parent="DialogBox"]
+custom_minimum_size = Vector2(80, 40)
+layout_mode = 2
+label_settings = SubResource("LabelSettings_kok1f")
+autowrap_mode = 3
+justification_flags = 171
+uppercase = true
+
+[node name="ActionLabel" type="Label" parent="."]
+anchors_preset = -1
+anchor_left = 0.7
+anchor_top = 0.681
+anchor_right = 0.7
+anchor_bottom = 0.681
+offset_left = -33.0
+offset_top = -25.92
+offset_right = 33.0
+offset_bottom = 26.08
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Dot" type="Label" parent="."]
+anchors_preset = -1
+anchor_left = 0.497
+anchor_top = 0.505
+anchor_right = 0.5
+anchor_bottom = 0.505
+offset_left = -239.56
+offset_top = -11.6
+offset_right = 238.0
+offset_bottom = 11.4
+text = "."
+label_settings = SubResource("LabelSettings_ufg84")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_ae0hn")
+clip_contents = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -477.0
+offset_top = -465.0
+offset_right = 3.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+handle_input_locally = false
+size = Vector2i(480, 480)
+render_target_update_mode = 0
+
+[node name="TouchScreenButtons" type="Node" parent="."]
+
+[node name="E" type="TouchScreenButton" parent="TouchScreenButtons"]
+position = Vector2(416, 186)
+scale = Vector2(0.3, 0.3)
+texture_normal = ExtResource("3_vf866")
+action = "interact"
+visibility_mode = 1
+
+[node name="F" type="TouchScreenButton" parent="TouchScreenButtons"]
+position = Vector2(381, 234)
+scale = Vector2(0.3, 0.3)
+texture_normal = ExtResource("3_vf866")
+action = "toggle_light"
+visibility_mode = 1
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="TouchScreenButtons"]
+
+[node name="ActionIcon" type="TextureRect" parent="."]
+anchors_preset = -1
+anchor_left = 0.746
+anchor_top = 0.6
+anchor_right = 0.746
+anchor_bottom = 0.6
+offset_left = -20.08
+offset_top = -20.0
+offset_right = 19.92
+offset_bottom = 20.0

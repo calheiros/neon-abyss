@@ -1,0 +1,96 @@
+[gd_scene load_steps=9 format=3 uid="uid://c631ev4qlvd0i"]
+
+[ext_resource type="Script" path="res://scenes/objects/DoorArea.gd" id="2_7ndua"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y4myv"]
+albedo_color = Color(0.243541, 0.12058, 0.0746139, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_07y2l"]
+metallic = 0.5
+
+[sub_resource type="Animation" id="Animation_qmlqk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hinge:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_f7sis"]
+resource_name = "close"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hinge:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -1.5708, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_0qmig"]
+resource_name = "open"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hinge:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -1.5708, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ae3cb"]
+_data = {
+"RESET": SubResource("Animation_qmlqk"),
+"close": SubResource("Animation_f7sis"),
+"open": SubResource("Animation_0qmig")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k4514"]
+size = Vector3(1.5, 2, 1)
+
+[node name="Door" type="Node3D"]
+
+[node name="Hinge" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.474029, 0.622648, 0.000274688)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Hinge"]
+transform = Transform3D(1, 0, -2.98023e-08, 0, 1, 0, 2.98023e-08, 0, 1, 0.471119, 0.37089, -0.00933707)
+use_collision = true
+size = Vector3(1, 2, 0.1)
+material = SubResource("StandardMaterial3D_y4myv")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Hinge/CSGBox3D"]
+transform = Transform3D(1, 0, 0, 4.44089e-16, 1, 0, 0, 5.29396e-23, 1, 0.369948, -0.0210005, -0.00976086)
+size = Vector3(0.05, 0.2, 0.2)
+material = SubResource("StandardMaterial3D_07y2l")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Hinge/CSGBox3D"]
+root_node = NodePath("../../..")
+libraries = {
+"": SubResource("AnimationLibrary_ae3cb")
+}
+
+[node name="Area3D" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.999604, 0)
+collision_mask = 0
+script = ExtResource("2_7ndua")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("BoxShape3D_k4514")

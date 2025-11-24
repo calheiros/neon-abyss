@@ -1,0 +1,59 @@
+[gd_scene load_steps=5 format=3 uid="uid://dl5g3rksfkfol"]
+
+[ext_resource type="Script" uid="uid://cm1b5kx7agwn5" path="res://scripts/pause_menu.gd" id="1_asx8a"]
+[ext_resource type="Shader" uid="uid://bsoou2wsy1hfe" path="res://shaders/pause_menu_background.gdshader" id="2_0lmf7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f6eus"]
+shader = ExtResource("2_0lmf7")
+shader_parameter/color_left = Color(0, 0, 0, 0.6)
+shader_parameter/color_right = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xctkp"]
+bg_color = Color(0, 0, 0, 0.52549)
+
+[node name="PauseMenu" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_asx8a")
+
+[node name="Panel" type="Panel" parent="."]
+visible = false
+visibility_layer = 2
+material = SubResource("ShaderMaterial_f6eus")
+anchors_preset = -1
+anchor_left = 0.204
+anchor_top = 0.5
+anchor_right = 0.204
+anchor_bottom = 0.5
+offset_left = -247.008
+offset_top = -333.0
+offset_right = 924.992
+offset_bottom = 328.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_xctkp")
+
+[node name="Label" type="Label" parent="Panel"]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.475
+anchor_right = 0.5
+anchor_bottom = 0.475
+offset_left = -28.0
+offset_top = -10.975
+offset_right = 34.0
+offset_bottom = 12.025
+text = "PAUSED"
+
+[node name="Button" type="Button" parent="Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.136
+anchor_top = 0.337
+anchor_right = 0.136
+anchor_bottom = 0.337
+offset_left = -54.392
+offset_top = -15.757
+offset_right = 42.608
+offset_bottom = 15.243
+text = "QUIT GAME"
+flat = true

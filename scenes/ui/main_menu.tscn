@@ -1,0 +1,24 @@
+[gd_scene load_steps=2 format=3 uid="uid://dkygfyns10bl4"]
+
+[ext_resource type="Script" uid="uid://b3iunr5sabyi8" path="res://scenes/game/start_menu_buttons.gd" id="1_g1qx6"]
+
+[node name="MainMenu" type="Node3D"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="CanvasLayer"]
+position = Vector2(39, 57)
+
+[node name="Button" type="Button" parent="CanvasLayer"]
+anchors_preset = -1
+anchor_left = 0.18
+anchor_top = 0.47
+anchor_right = 0.18
+anchor_bottom = 0.47
+offset_left = -47.4
+offset_top = -15.4
+offset_right = 47.6
+offset_bottom = 15.6
+text = "NEW GAME"
+script = ExtResource("1_g1qx6")
+button_id = "start"
